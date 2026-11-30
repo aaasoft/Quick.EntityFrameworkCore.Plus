@@ -180,6 +180,7 @@ namespace Quick.EntityFrameworkCore.Plus
         }
 
         public virtual void OnConfiguring(DbContextOptionsBuilder optionsBuilder) { }
+        public virtual void AfterConfiguring(DbContext dbContext) { }
 
         protected abstract IDbContextConfigHandler GetTestDbContextConfigHandler();
 

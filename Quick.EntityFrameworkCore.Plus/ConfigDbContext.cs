@@ -46,6 +46,7 @@ namespace Quick.EntityFrameworkCore.Plus
         {
             var currentConfigHandler = GetCurrentConfigHandler();
             currentConfigHandler.OnConfiguring(optionsBuilder);
+            currentConfigHandler.AfterConfiguring(this);
             OptionsBuilderHandler?.Invoke(optionsBuilder);
 
         }

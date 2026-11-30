@@ -10,6 +10,7 @@ namespace Quick.EntityFrameworkCore.Plus
         public Func<Type, JsonSerializerContext> GetModelsJsonSerializerContextFunc { get; set; }
         string Name { get; }
         void OnConfiguring(DbContextOptionsBuilder optionsBuilder);
+        void AfterConfiguring(DbContext dbContext);
         ///QuickFields的请求
         List<FieldForGet> QuickFields_Request(FieldsForPostContainer container = null);
         /// <summary>

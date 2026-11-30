@@ -102,6 +102,12 @@ namespace Quick.EntityFrameworkCore.Plus.MongoDB
             }, Database);
         }
 
+        public override void AfterConfiguring(DbContext dbContext)
+        {
+            if (string.IsNullOrEmpty(ReplicaSetName))
+                dbContext.Database.AutoTransactionBehavior = AutoTransactionBehavior.Never;
+        }
+
         public override void Validate()
         {
             if (string.IsNullOrEmpty(Host))
