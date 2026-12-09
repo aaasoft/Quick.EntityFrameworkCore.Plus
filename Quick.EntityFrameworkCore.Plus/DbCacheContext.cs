@@ -70,6 +70,18 @@ namespace Quick.EntityFrameworkCore.Plus
                     onlyCacheTypeHashSet.Add(type);
         }
 
+        public void LoadCache(Type type, IEnumerable enumerable)
+        {
+            var dict = new Dictionary<object, object>();
+            foreach (var obj in enumerable)
+                dict[obj] = obj;
+            cacheDict[type] = dict;
+        }
+        public void LoadCache<T>(IEnumerable<T> enumerable)
+        {
+            LoadCache(typeof(T), enumerable);
+        }
+
         /// <summary>
         /// 加载缓存
         /// </summary>
@@ -90,10 +102,7 @@ namespace Quick.EntityFrameworkCore.Plus
                         continue;
                     var dbContextSetMethodImpl = dbContextSetMethod.MakeGenericMethod(clazz);
                     var queryable = (IQueryable)dbContextSetMethodImpl.Invoke(dbContext, null);
-                    Dictionary<object, object> dict = new Dictionary<object, object>();
-                    foreach (var obj in queryable)
-                        dict[obj] = obj;
-                    cacheDict[clazz] = dict;
+                    LoadCache(clazz, queryable);
                     //如果类型有依赖关系
                     if (typeof(IHasDependcyRelation).IsAssignableFrom(clazz))
                     {
