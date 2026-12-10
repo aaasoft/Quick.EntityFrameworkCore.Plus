@@ -35,7 +35,7 @@ public partial class AbstractDbContextConfigHandler
         return memberInfo.Name;
     }
 
-    public FieldForGet GetDbViewInfo(FieldsForPostContainer request)
+    public FieldForGet GetDbViewInfo()
     {
         if (tables == null)
         {

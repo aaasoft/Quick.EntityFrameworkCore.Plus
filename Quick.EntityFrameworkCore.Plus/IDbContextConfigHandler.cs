@@ -11,8 +11,17 @@ namespace Quick.EntityFrameworkCore.Plus
         string Name { get; }
         void OnConfiguring(DbContextOptionsBuilder optionsBuilder);
         void AfterConfiguring(DbContext dbContext);
-        ///QuickFields的请求
+        /// <summary>
+        /// QuickFields的请求
+        /// </summary>
+        /// <param name="container"></param>
+        /// <returns></returns>
         List<FieldForGet> QuickFields_Request(FieldsForPostContainer container = null);
+        /// <summary>
+        /// 获取数据库结构信息
+        /// </summary>
+        /// <returns></returns>
+        FieldForGet GetDbViewInfo();
         /// <summary>
         /// 验证参数
         /// </summary>
